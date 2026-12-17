@@ -30,6 +30,8 @@
 ```
 ├── config.py                 # 图像尺寸、类别数、随机种子
 ├── models.py                 # ResNet18 与 VGG16 网络定义
+├── requirements.txt          # 运行依赖
+├── analysis/                 # 混淆矩阵、调参曲线、错误样本清单（make_analysis.py 生成）
 ├── train_local.py            # 训练入口（冻结骨干 + 末段微调，支持特征缓存）
 ├── evaluate.py               # 测试集/验证集评估，支持水平翻转 TTA
 ├── predict_demo.py           # 命令行单图预测演示
@@ -54,7 +56,7 @@
 - numpy、Pillow
 
 ```bash
-pip install paddlepaddle==2.6.2 numpy pillow
+pip install -r requirements.txt
 ```
 
 ## 快速开始
@@ -182,6 +184,19 @@ python -u train_local.py vgg16 --output runs/aistudio-vgg16 --epochs 3 \
 - `权重不存在`：`predict_demo.ipynb` 会自动按 `runs/aistudio-*` → 本地最优 → 回退 checkpoint 的顺序查找；若提示找不到，先完成第 5 步训练。
 - 上传被拒：zip 超过网页上传限制时，改用「数据集」方式挂载。
 
+
+## 分析素材
+
+`analysis/` 下为报告与答辩用的分析结果，可执行 `python analysis/make_analysis.py` 重新生成：
+
+| 文件 | 内容 |
+|---|---|
+| `confusion_{model}.csv/.png` | 两个最优模型在测试集上的混淆矩阵 |
+| `errors_{model}.csv` | 全部错判样本（路径、真实类、预测类、置信度） |
+| `error_grid_{model}.png` | 置信度最高的 12 个错判样本拼图 |
+| `tuning_metrics.csv` | 22 组调参实验逐 epoch 的损失、准确率、精确率、召回率、F1 |
+| `curves_{model}.png` | 验证集损失与准确率曲线（最优组高亮） |
+| `summary.csv` | 两模型测试集指标汇总 |
 
 ## 说明
 
