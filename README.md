@@ -112,7 +112,7 @@ git lfs pull
 
 **1. 创建项目**
 
-在 [AIStudio](https://aistudio.baidu.com) 创建项目，框架选 **PaddlePaddle 2.6**（与本地一致），环境按需选择 CPU 或 GPU。
+在 [AIStudio](https://aistudio.baidu.com) 创建项目，框架选 **PaddlePaddle 2.6.2**（与本地一致），环境按需选择 CPU 或 GPU。
 
 > 注意：`train_local.py` 中固定了 `paddle.set_device("cpu")`，即使选择 GPU 环境也默认用 CPU 训练。若要用 GPU，把该行改为 `paddle.set_device("gpu" if paddle.is_compiled_with_cuda() else "cpu")`，但数值会与本文表格存在细微差异。
 
@@ -127,12 +127,13 @@ git lfs pull
 
 **3. 上传并挂载**
 
-推荐走「数据集」：左侧「数据集」→ 创建数据集 → 上传 `十二生肖_AIStudio上传包.zip` → 创建版本 → 回到项目「数据」里添加并挂载，路径形如 `/home/aistudio/data/dataXXXXX/`。也可以直接上传到 `/home/aistudio/work`（单文件较大时可能受上传限制）。
+第一种方式：直接上传到 `/home/aistudio/work`（单文件较大时可能受上传限制）。
+第二种方式：走「数据集」：左侧「数据集」→ 创建数据集 → 上传 `十二生肖_AIStudio上传包.zip` → 创建版本 → 回到项目「数据」里添加并挂载，路径形如 `/home/aistudio/data/dataXXXXX/`。
 
 **4. 解压（务必用 Python 解压）**
 
 系统自带的 `unzip` 会把中文目录名解成乱码，用 Python 自带解压可正确还原：
-
+（在环境的终端里，在项目的work目录下的解压方式）
 ```bash
 cd /home/aistudio/work
 python -m zipfile -e /home/aistudio/data/dataXXXXX/十二生肖_AIStudio上传包.zip /home/aistudio/work
@@ -163,8 +164,8 @@ python -u train_local.py vgg16 --output runs/aistudio-vgg16 --epochs 3 \
 
 **6. 运行 Notebook**
 
-把 `aistudio_train.ipynb`（训练 + 时长汇总）和 `predict_demo.ipynb`（单图预测演示）上传到 `/home/aistudio/work/zodiac_aistudio`，打开后 **Run All**。`aistudio_results.ipynb` 只依赖 `十二生肖_超参调优对比表.xlsx`，用于展示 22 组调参结果。
-
+ 打开`aistudio_train.ipynb`（训练 + 时长汇总）和 `predict_demo.ipynb`（单图预测演示），打开后 **Run All**。
+ 
 **7. 记录训练时长**
 
 终端每轮会打印 `epoch x/3: accuracy=..., 约 140s`；训练结束后 `runs/aistudio-*/run.json` 中：
