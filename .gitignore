@@ -2,5 +2,6 @@
 __pycache__/
 *.pyc
 *.zip
+!十二生肖_AIStudio上传包.zip
 runs/
 .trae/
